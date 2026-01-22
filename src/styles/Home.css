@@ -1,0 +1,126 @@
+.home-container {
+  min-height: 100vh;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
+    url('../assets/red.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-container::before {
+  content: '❤️ ❤️ ❤️ ❤️ ❤️';
+  position: absolute;
+  top: -50px;
+  left: 0;
+  width: 100%;
+  font-size: 60px;
+  opacity: 0.3;
+  animation: float 6s ease-in-out infinite;
+  letter-spacing: 40px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+}
+
+.content-wrapper {
+  text-align: center;
+  z-index: 2;
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  font-size: 4rem;
+  color: #d63384;
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-style: italic;
+  font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.description {
+  font-size: 1.8rem;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+  font-weight: bold;
+  font-family: 'Brush Script MT', cursive, 'Dancing Script', 'Pacifico', serif;
+  font-style: italic;
+}
+
+.boxes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.box {
+  background: white;
+  border-radius: 15px;
+  padding: 40px 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid #ffe0ec;
+}
+
+.box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(214, 51, 132, 0.2);
+  border-color: #d63384;
+  background: linear-gradient(135deg, #fff0f5 0%, #ffe0ec 100%);
+}
+
+.box-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.box-title {
+  font-size: 1.5rem;
+  color: #d63384;
+  margin: 0;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .boxes-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .box {
+    padding: 30px 20px;
+  }
+}

@@ -1,0 +1,231 @@
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.letter-container {
+  cursor: pointer;
+  position: relative;
+}
+
+.envelope {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  background: linear-gradient(135deg, #ffe6f0 0%, #ffd0e8 100%);
+  border: 3px solid #d63384;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(214, 51, 132, 0.3);
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(-180deg);
+  transform-origin: top;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  background: linear-gradient(135deg, #ffccdd 0%, #ffb3cc 100%);
+  border-bottom: 2px solid #d63384;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 65%, 0 100%);
+  transition: transform 0.5s ease;
+  z-index: 3;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.envelope-body {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(135deg, #ffe6f0 0%, #ffd0e8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 5px 5px;
+}
+
+.heart-seal {
+  font-size: 2.5rem;
+  animation: pulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.letter-title {
+  font-size: 0.85rem;
+  color: #d63384;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 8px;
+  padding: 0 10px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.message-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.popup-content {
+  position: relative;
+  max-width: 500px;
+  width: 90%;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.close-popup {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 40px;
+  height: 40px;
+  background: #d63384;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.close-popup:hover {
+  background: #b02d6b;
+  transform: rotate(90deg) scale(1.1);
+}
+
+.paper-sheet {
+  background: linear-gradient(135deg, #fff9f0 0%, #ffe6d5 100%);
+  border: 3px solid #d4a574;
+  border-radius: 10px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paper-sheet::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #d4a574,
+    #d4a574 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.paper-sheet::after {
+  content: '💕';
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  opacity: 0.5;
+}
+
+.message-text {
+  color: #5a4a3a;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  text-align: center;
+  font-style: italic;
+  margin: 0;
+  padding-top: 10px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .letters-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .envelope {
+    height: 150px;
+  }
+
+  .heart-seal {
+    font-size: 2rem;
+  }
+
+  .paper-sheet {
+    padding: 30px 20px;
+    min-height: 200px;
+  }
+
+  .message-text {
+    font-size: 1rem;
+  }
+
+  .close-popup {
+    width: 35px;
+    height: 35px;
+    font-size: 1.3rem;
+  }
+}

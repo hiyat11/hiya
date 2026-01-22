@@ -1,0 +1,132 @@
+/* Coupons modal styles */
+.coupons-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.coupons-box {
+  position: relative;
+  width: min(900px, 92vw);
+  max-height: 85vh;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  padding: 20px 24px;
+}
+
+.coupons-box .modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: transparent;
+  color: #333;
+  font-size: 22px;
+  border: none;
+  cursor: pointer;
+}
+
+.coupons-box h2 {
+  margin: 0 0 6px 0;
+  font-size: 1.6rem;
+}
+
+.coupons-subtitle {
+  margin: 0 0 14px 0;
+  color: #666;
+}
+
+.coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 6px 2px 10px;
+}
+
+.coupon-card {
+  background: #fff5f8;
+  border: 1px dashed #ff8fab;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coupon-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #ffd5e1;
+}
+
+.coupon-card.redeemed {
+  opacity: 0.7;
+  background: #f2f2f2;
+  border-color: #bbb;
+}
+
+.coupon-emoji {
+  font-size: 2rem;
+}
+
+.coupon-title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #d81b60;
+}
+
+.coupon-description,
+.coupon-valid {
+  margin: 0;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.coupon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.coupon-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #ff8fab;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: transform 0.05s ease, background 0.2s ease;
+}
+
+.coupon-btn:hover {
+  background: #ff6b9d;
+}
+
+.coupons-btn {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #ff8fab;
+  color: #fff;
+  transition: transform 0.05s ease, background 0.2s ease;
+}
+
+.coupons-btn:hover {
+  background: #ff6b9d;
+}
